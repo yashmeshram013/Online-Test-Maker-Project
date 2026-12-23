@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Online Test Maker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header no-print">
+      <h1>Online Test Maker</h1>
+      <button id="toggle-mode-btn" type="button">Switch to Take Test</button>
+    </header>
+
+    <section id="builder-view" class="card">
+      <div class="tests-bar no-print">
+        <div class="tests-picker">
+          <label for="test-select">Active Test</label>
+          <select id="test-select"></select>
+        </div>
+        <div class="tests-buttons">
+          <button id="new-test-btn" type="button">+ New Test</button>
+          <button id="delete-test-btn" type="button" class="danger">Delete Test</button>
+        </div>
+      </div>
+
+      <h2 class="no-print">Edit Test</h2>
+      <form id="question-form" class="no-print">
+        <label for="test-title">Test Title</label>
+        <input id="test-title" type="text" placeholder="e.g., Math Quiz 1" />
+
+        <label for="question-text">Question</label>
+        <input id="question-text" type="text" required placeholder="Enter your question..." />
+
+        <div class="options-grid">
+          <input id="opt-0" type="text" required placeholder="Option A" />
+          <input id="opt-1" type="text" required placeholder="Option B" />
+          <input id="opt-2" type="text" required placeholder="Option C" />
+          <input id="opt-3" type="text" required placeholder="Option D" />
+        </div>
+
+        <label for="correct-index">Correct Answer</label>
+        <select id="correct-index">
+          <option value="0">Option A</option>
+          <option value="1">Option B</option>
+          <option value="2">Option C</option>
+          <option value="3">Option D</option>
+        </select>
+
+        <button type="submit">Add Question</button>
+      </form>
+
+      <div class="question-list-wrap no-print">
+        <h3>Questions (<span id="question-count">0</span>)</h3>
+        <ul id="question-list"></ul>
+      </div>
+
+      <div class="share-box no-print">
+        <h3>Share Test Link</h3>
+        <p class="muted">Send this link to the test giver.</p>
+        <div class="share-row">
+          <input id="share-link-input" type="text" readonly placeholder="Click 'Generate Share Link'..." />
+          <button id="generate-link-btn" type="button">Generate Share Link</button>
+          <button id="copy-link-btn" type="button" class="secondary">Copy</button>
+        </div>
+        <p id="share-status" class="muted"></p>
+      </div>
+
+      <div class="responses-box">
+        <div class="responses-header no-print">
+          <div>
+            <h3>Responses for Active Test (<span id="response-count">0</span>)</h3>
+            <p class="muted">Total across all tests: <span id="all-response-count">0</span></p>
+          </div>
+          <button id="clear-responses-btn" type="button" class="secondary small-btn">Clear This Test</button>
+        </div>
+
+        <div class="share-row no-print">
+          <input id="import-response-input" type="text" placeholder="Paste #resp=... link or code here..." />
+          <button id="import-response-btn" type="button">Import Response</button>
+        </div>
+        <p id="response-status" class="muted no-print"></p>
+        <div id="responses-list"></div>
+      </div>
+    </section>
+
+    <section id="test-view" class="card hidden">
+      <div class="test-header">
+        <div>
+          <h2 id="display-test-title">Take Test</h2>
+          <p id="shared-note" class="muted hidden no-print">Opened from a shared test link.</p>
+        </div>
+        <span id="lock-badge" class="lock-badge hidden">Submitted &bull; Locked</span>
+      </div>
+
+      <div id="test-switcher-row" class="tests-picker no-print">
+        <label for="take-test-select">Choose Test</label>
+        <select id="take-test-select"></select>
+      </div>
+
+      <label for="taker-name">Test Giver Name</label>
+      <input id="taker-name" type="text" placeholder="Enter your name before submitting" />
+      <p id="form-error" class="error hidden"></p>
+
+      <div id="test-questions" class="no-print"></div>
+
+      <div class="test-actions no-print">
+        <button id="submit-test-btn" type="button">Submit Test</button>
+        <button id="retake-test-btn" type="button" class="secondary hidden">Retake Test</button>
+      </div>
+
+      <div id="receipt-box" class="receipt-box hidden no-print">
+        <h3>Step 1: Copy Your Response Link</h3>
+        <p class="muted">Your result is locked until you import your response link below.</p>
+        <div class="share-row">
+          <input id="receipt-link-input" type="text" readonly />
+          <button id="copy-receipt-btn" type="button" class="secondary">Copy Link</button>
+        </div>
+        <p id="receipt-status" class="muted"></p>
+
+        <div class="verify-box">
+          <h3>Step 2: Paste Response Link to Save &amp; See Result</h3>
+          <div class="share-row">
+            <input id="taker-import-input" type="text" placeholder="Paste your #resp=... link here..." />
+            <button id="taker-import-btn" type="button">Save &amp; See Result</button>
+          </div>
+          <p id="taker-import-status" class="muted"></p>
+        </div>
+      </div>
+
+      <div id="test-result" class="result hidden"></div>
+      <div id="printable-result" class="printable-result hidden"></div>
+      <div class="test-actions no-print" style="margin-top: 0.75rem;">
+        <button id="print-result-btn" type="button" class="secondary hidden">Print Result</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
